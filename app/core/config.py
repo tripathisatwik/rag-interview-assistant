@@ -6,7 +6,8 @@ class Settings(BaseSettings):
     app_name: str = "RAG Interview Assistant"
     qdrant_url: str = "http://localhost:6333"
     qdrant_collection: str = "document_chunks"
-
+    database_url: str = "sqlite:///./rag_assistant.db"
+    
     embedding_model: str = (
         "sentence-transformers/all-MiniLM-L6-v2"
     )
