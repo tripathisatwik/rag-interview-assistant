@@ -1,0 +1,15 @@
+fastapi[standard]>=0.115
+python-multipart
+pydantic-settings
+sqlalchemy>=2.0
+qdrant-client
+fastembed
+redis
+pymupdf
+google-genai
+email-validator
+tenacity
+
+pytest
+pytest-asyncio
+httpx
