@@ -1,4 +1,3 @@
-
 """Application configuration."""
 
 from pydantic import Field
@@ -6,8 +5,6 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    """Centralized application settings loaded from environment variables."""
-
     app_name: str = "RAG Interview Assistant"
 
     # SQLite
