@@ -1,0 +1,15 @@
+﻿RAG Interview Assistant Test Document
+
+Company: Acme Technologies
+
+Interview Process:
+1. The first round is a technical interview.
+2. The second round is a system design interview.
+3. The final round is an HR interview.
+
+Technical Interview:
+The technical interview lasts 45 minutes.
+Candidates are evaluated on Python, SQL, problem-solving, and API development.
+
+Interview Booking:
+Candidates should provide their full name, email address, preferred interview date, and preferred interview time.

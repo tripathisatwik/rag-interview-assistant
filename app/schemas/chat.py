@@ -24,3 +24,5 @@ class ChatResponse(BaseModel):
     session_id: str
     answer: str
     sources: list[ChatSource]
+    booking_id: str | None = None
+    booking_status: str | None = None

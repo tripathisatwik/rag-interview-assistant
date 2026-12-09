@@ -10,10 +10,17 @@ from app.services.embedding_service import get_embedding_service
 from app.services.llm_service import GeminiService
 from app.services.memory_service import ConversationMemory
 from app.services.retrieval_service import RetrievalService
+from app.services.booking_service import BookingService
+from app.db.database import get_db
+from sqlalchemy.orm import Session
+import logging
 
 router = APIRouter(tags=["Chat"])
+logger = logging.getLogger(__name__)
 
-def get_conversation_service() -> ConversationService:
+def get_conversation_service(
+    db: Annotated[Session, Depends(get_db)],
+) -> ConversationService:
     if not settings.gemini_api_key:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
@@ -27,6 +34,7 @@ def get_conversation_service() -> ConversationService:
             vector_repository=VectorRepository(client=get_qdrant_client()),
         ),
         llm_service=GeminiService(),
+        booking_service=BookingService(db),
     )
 
 ConversationServiceDep = Annotated[
@@ -51,6 +59,7 @@ def chat(
             detail=str(exc),
         ) from exc
     except Exception as exc:
+        logger.exception("Chat request failed")
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY,
             detail="The conversation service could not generate a response.",
@@ -69,4 +78,6 @@ def chat(
             )
             for s in result.sources
         ],
+        booking_id=result.booking_id,
+        booking_status=result.booking_status,
     )

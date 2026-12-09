@@ -1,6 +1,7 @@
 from app.db.base import Base
 from app.db.database import engine
-from app.models.document import Document 
+from app.models.booking import Booking
+from app.models.document import Document
 
 def initialize_database() -> None:
     Base.metadata.create_all(bind=engine)
