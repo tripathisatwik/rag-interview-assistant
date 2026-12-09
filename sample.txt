@@ -1,0 +1,9 @@
+Artificial Intelligence is changing how software applications are developed.
+
+Retrieval Augmented Generation, commonly known as RAG, combines information retrieval with large language models.
+
+A RAG system retrieves relevant document chunks and provides them as context to a language model.
+
+Vector databases store embeddings and allow semantic similarity searches.
+
+FastAPI is a Python framework used to build REST APIs.
