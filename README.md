@@ -263,6 +263,10 @@ python -m pytest -q
 
 The current test suite contains 52 passing tests.
 
+## Sample Documents
+
+The `sample_documents/` directory contains example TXT documents that can be uploaded through the document ingestion API to test extraction, chunking, indexing, and retrieval.
+
 ## Project Structure
 
 ```text
